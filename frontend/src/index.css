@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark mode defaults */
+    --bg-primary:   #080e1a;
+    --bg-secondary: #0f172a;
+    --bg-card:      rgba(255,255,255,0.03);
+    --border-card:  rgba(255,255,255,0.07);
+    --text-primary: #f1f5f9;
+    --text-muted:   #94a3b8;
+    --text-subtle:  #64748b;
+  }
+
+  :root.light {
+    --bg-primary:   #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-card:      rgba(255,255,255,0.9);
+    --border-card:  rgba(0,0,0,0.08);
+    --text-primary: #0f172a;
+    --text-muted:   #475569;
+    --text-subtle:  #94a3b8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::-webkit-scrollbar        { width: 4px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: #334155; border-radius: 99px; }
+
+  html { scroll-behavior: smooth; }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(135deg, #4ade80, #16a34a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-glass {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+  }
+
+  :root.light .card-glass {
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .btn-brand {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-xl px-5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-ghost-light {
+    border: 1px solid var(--border-card);
+    color: var(--text-muted);
+    @apply rounded-xl px-5 py-2.5 transition-all duration-200 bg-transparent hover:opacity-80;
+  }
+
+  .input-dark {
+    @apply w-full px-4 py-3 rounded-xl text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 transition-all;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    color: var(--text-primary);
+  }
+
+  :root.light .input-dark::placeholder { color: #94a3b8; }
+
+  .section-tag {
+    @apply text-xs font-bold tracking-widest uppercase text-brand-500 mb-3 block;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-5xl font-bold leading-tight mb-4;
+    color: var(--text-primary);
+  }
+}

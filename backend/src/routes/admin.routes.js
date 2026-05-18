@@ -1,0 +1,14 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/admin.controller');
+const subCtrl = require('../controllers/subscription.controller');
+const { protect, admin } = require('../middleware/auth');
+router.use(protect, admin);
+router.get('/dashboard', ctrl.getDashboardStats);
+router.get('/users', ctrl.getUsers);
+router.put('/users/:id', ctrl.updateUser);
+router.delete('/users/:id', ctrl.deleteUser);
+router.get('/contacts', ctrl.getContacts);
+router.get('/subscriptions', ctrl.getSubscriptions);
+router.put('/subscriptions/:id', subCtrl.updateSubscription);
+router.delete('/subscriptions/:id', subCtrl.deleteSubscription);
+module.exports = router;

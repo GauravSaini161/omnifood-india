@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/subscription.controller');
+const { protect, admin } = require('../middleware/auth');
+router.use(protect);
+router.get('/', ctrl.getSubscriptions);
+router.post('/', ctrl.createSubscription);
+router.put('/:id', ctrl.updateSubscription);
+router.delete('/:id', ctrl.deleteSubscription);
+router.patch('/:id/cancel', ctrl.cancelSubscription);
+module.exports = router;

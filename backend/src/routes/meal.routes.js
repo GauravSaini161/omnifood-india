@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/meal.controller');
+const { protect, admin } = require('../middleware/auth');
+router.get('/categories', ctrl.getCategories);
+router.get('/', ctrl.getMeals);
+router.get('/:id', ctrl.getMeal);
+router.post('/', protect, admin, ctrl.createMeal);
+router.put('/:id', protect, admin, ctrl.updateMeal);
+router.delete('/:id', protect, admin, ctrl.deleteMeal);
+module.exports = router;
