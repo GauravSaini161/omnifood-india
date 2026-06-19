@@ -10,9 +10,7 @@ A full-stack food delivery subscription platform — React + Vite frontend, Node
 
 | Name | Role |
 |------|------|
-| Gaurav Saini | Founder & Frontend Developer |
-| Himanshu Saini | Database & Documentation |
-| Firoz Khan | Backend & API Development |
+| Gaurav Saini | Founder &  Developer |
 
 📍 **HQ:** Jaipur, Rajasthan, India  
 📧 **Email:** support@omnifoodindia.in  
